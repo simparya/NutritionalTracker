@@ -35,9 +35,9 @@ The application will use `curl` to request menu information and `jq` to extract 
 
 ```bash
 # Replace with your actual GitHub repository URL
-# git clone https://github.com/YOUR_USERNAME/BoilerNutrition.git
+# git clone https://github.com/YOUR_USERNAME/NutritionalTracker.git
 # cd BoilerNutrition
-# bash boilernutrition.sh
+# bash menu.sh
 ```
 
 ## Usage
