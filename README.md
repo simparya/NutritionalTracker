@@ -15,9 +15,8 @@ The planned Version 1.0 will allow users to:
 - View published calories, protein, carbohydrates, and fat, when available.
 - Receive clear messages for invalid input, unavailable menus, or missing nutrition values.
 
-The application will use `curl` to request menu information and `jq` to extract fields from the returned JSON. Access to the proposed Purdue menu API still needs to be tested.
+The application will use `curl` to request menu information and `jq` to extract fields from the returned JSON.
 
-![System diagram](C:\Users\huynguyen\Downloads\BoilerNutrition_starter\System Diagram.png)
 
 ## Tech Stack
 
