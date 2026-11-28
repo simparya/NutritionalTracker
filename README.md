@@ -29,13 +29,26 @@ The application uses `curl` to request menu information and `jq` to extract fiel
 
 You need Bash, Git, `curl`, `jq`, and an internet connection.
 
-On Windows, use Git Bash (or WSL). If `jq` is missing, run the following in PowerShell and restart your terminal:
+### Windows (Git Bash)
 
-```powershell
-winget install --id jqlang.jq -e
+1. Install [Git for Windows](https://git-scm.com/download/win).
+2. Open **Git Bash** from the Windows Start menu. In VS Code, you can also choose **Terminal: Select Default Profile → Git Bash** and open a new terminal.
+3. If `jq --version` does not work, download the Windows executable from the [official jq releases](https://github.com/jqlang/jq/releases). For a typical 64-bit Intel/AMD Windows PC, download `jq-windows-amd64.exe`, then run these commands in Git Bash:
+
+```bash
+mkdir -p ~/bin
+cp ~/Downloads/jq-windows-amd64.exe ~/bin/jq.exe
+export PATH="$HOME/bin:$PATH"
+jq --version
 ```
 
-On Ubuntu or WSL Ubuntu, install the dependencies with:
+To keep jq available in future Git Bash sessions, add `export PATH="$HOME/bin:$PATH"` to `~/.bashrc`.
+
+Run all project commands below in Git Bash, not PowerShell.
+
+### Linux (Ubuntu)
+
+Install the dependencies with:
 
 ```bash
 sudo apt update
@@ -59,7 +72,7 @@ jq --version
 
 ## Usage
 
-Start the program in your Bash terminal:
+Start the program in Git Bash on Windows (or Bash on Linux):
 
 ```bash
 bash menu.sh
@@ -96,8 +109,8 @@ The script creates or overwrites `menu.json`, `results.json`, and `nutrition.jso
 
 ### Troubleshooting
 
-- If you see `jq: command not found`, install jq and restart your terminal.
-- If Bash reports carriage-return errors, save `menu.sh` with LF line endings in VS Code.
+- If you see `jq: command not found`, follow the setup instructions above and verify that `jq --version` works.
+- If Bash reports carriage-return errors, save `menu.sh` with LF line endings in VS Code or run `sed -i 's/\\r$//' menu.sh` in Git Bash.
 - If no food matches, run the script again and try a keyword from the displayed menu.
 - If a menu or nutrition lookup fails, check your internet connection and whether Purdue has published the requested data. Some food items do not have nutrition information.
 
