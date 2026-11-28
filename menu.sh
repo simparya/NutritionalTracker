@@ -52,23 +52,53 @@ jq -r --arg meal "$meal" '
     .Stations[].Items[].Name
 ' menu.json
 
-# Ask the user to select a food item
+# Search for food by keyword
 echo ""
-read -p "Enter a food name: " food
+read -p "Search for a food: " keyword
 
-# Find the ID of the selected food
-id=$(jq -r --arg meal "$meal" --arg food "$food" '
-    .Meals[] |
-    select(.Name == $meal) |
-    .Stations[].Items[] |
-    select(.Name == $food) |
-    .ID
-' menu.json | head -n 1)
-
-if [ -z "$id" ]; then
-    echo "Food item not found."
+if [ -z "$keyword" ]; then
+    echo "Please enter a keyword."
     exit 1
 fi
+
+# Save matching food items
+jq --arg meal "$meal" --arg keyword "$keyword" '
+    [.Meals[] |
+    select(.Name == $meal) |
+    .Stations[].Items[] |
+    select(.Name | ascii_downcase | contains($keyword | ascii_downcase))]
+' menu.json > results.json
+
+# Count matching items
+total=$(jq 'length' results.json)
+
+if [ "$total" -eq 0 ]; then
+    echo "No matching food items found."
+    exit 1
+fi
+
+# Display search results
+echo ""
+echo "===== Search Results ====="
+
+for ((i=0; i<total; i++)); do
+    name=$(jq -r ".[$i].Name" results.json)
+    echo "$((i+1)). $name"
+done
+
+read -p "Choose a food number: " choice
+
+# Check the selected number
+if ! [[ "$choice" =~ ^[1-9][0-9]*$ ]] || [ "$choice" -gt "$total" ]; then
+    echo "Invalid choice."
+    exit 1
+fi
+
+index=$((choice-1))
+
+# Get the selected food name and ID
+food=$(jq -r ".[$index].Name" results.json)
+id=$(jq -r ".[$index].ID" results.json)
 
 # Download nutritional information
 if ! curl -fsSL "$url/items/$id" -o nutrition.json; then
@@ -76,7 +106,7 @@ if ! curl -fsSL "$url/items/$id" -o nutrition.json; then
     exit 1
 fi
 
-# Display nutritional information
+# Display nutrition facts
 echo ""
 echo "===== Nutrition Facts ====="
 echo "Food: $food"
