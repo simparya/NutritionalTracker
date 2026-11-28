@@ -1,4 +1,4 @@
-# BoilerNutrition CLI
+# NutritionalTracker CLI
 
 A Bash command-line tool designed to help Purdue students check dining court menus and nutritional information without opening the Purdue Menu app.
 
