@@ -8,40 +8,98 @@ Finding nutritional information for Purdue dining court meals requires students 
 
 ## How It Works
 
-The planned Version 1.0 will allow users to:
+Version 1.0 allows users to:
 
-- View an available dining court menu (Earhart) for a selected meal (breakfast, lunch, or dinner).
+- View today's menu at Earhart, Ford, Wiley, Windsor, or Hillenbrand for a published meal.
 - Search for food items by name.
 - View published calories, protein, carbohydrates, and fat, when available.
 - Receive clear messages for invalid input, unavailable menus, or missing nutrition values.
 
-The application will use `curl` to request menu information and `jq` to extract fields from the returned JSON.
+The application uses `curl` to request menu information and `jq` to extract fields from the returned JSON.
 
 
 ## Tech Stack
 
 - **Language:** Bash
 - **Commands/tools:** `curl` for HTTP requests and `jq` for JSON processing
-- **Data source:** Purdue dining menu data (API access to be verified)
+- **Data source:** Purdue Dining Menu API
 - **Development:** Visual Studio Code, Git, and GitHub
 
 ## Setup
 
-1. Install Bash, `curl`, and `jq`.
-2. Clone this repository with its GitHub URL.
-3. Enter the project directory.
-4. Once the script is implemented, run it using Bash.
+You need Bash, Git, `curl`, `jq`, and an internet connection.
+
+On Windows, use Git Bash (or WSL). If `jq` is missing, run the following in PowerShell and restart your terminal:
+
+```powershell
+winget install --id jqlang.jq -e
+```
+
+On Ubuntu or WSL Ubuntu, install the dependencies with:
 
 ```bash
-# Replace with your actual GitHub repository URL
-# git clone https://github.com/YOUR_USERNAME/NutritionalTracker.git
-# cd BoilerNutrition
-# bash menu.sh
+sudo apt update
+sudo apt install git curl jq
+```
+
+Clone the repository and enter the project folder:
+
+```bash
+git clone https://github.com/simparya/NutritionalTracker.git
+cd NutritionalTracker
+```
+
+Check that the required commands are available:
+
+```bash
+bash --version
+curl --version
+jq --version
 ```
 
 ## Usage
 
-Run `bash menu.sh`, select a meal, choose or search for a food item, and read its available nutritional information in the terminal. Actual commands and example output will be added after implementation and testing.
+Start the program in your Bash terminal:
+
+```bash
+bash menu.sh
+```
+
+1. Choose a dining court by entering its number (1–5).
+2. Enter a meal name exactly as displayed, such as `Lunch`.
+3. Enter a food keyword, such as `chicken`. The search accepts partial names and ignores capitalization.
+4. Choose a food from the numbered search results.
+5. View the available nutritional information in the terminal.
+
+Run `bash menu.sh` again to look up another food item.
+
+### Example
+
+```text
+Choose a dining court: 1
+Enter a meal name: Lunch
+Search for a food: chicken
+
+===== Search Results =====
+1. Grilled Chicken
+2. Chicken Sandwich
+Choose a food number: 1
+
+===== Nutrition Facts =====
+Food: Grilled Chicken
+...
+```
+
+This is an illustrative example. Menu items and nutrition values depend on what Purdue publishes that day.
+
+The script creates or overwrites `menu.json`, `results.json`, and `nutrition.json` in the project directory. These are generated data files.
+
+### Troubleshooting
+
+- If you see `jq: command not found`, install jq and restart your terminal.
+- If Bash reports carriage-return errors, save `menu.sh` with LF line endings in VS Code.
+- If no food matches, run the script again and try a keyword from the displayed menu.
+- If a menu or nutrition lookup fails, check your internet connection and whether Purdue has published the requested data. Some food items do not have nutrition information.
 
 ## Roadmap
 
