@@ -48,15 +48,15 @@ Run `bash boilernutrition.sh`, select a meal, choose or search for a food item, 
 
 ### Version 1.0 — MVP
 
-- [ ] Verify access to the menu data source
-- [ ] Fetch and display daily menus
-- [ ] Add meal selection and interactive terminal navigation
-- [ ] Display available nutritional information
-- [ ] Implement food search and error handling
+- [x] Verify access to the menu data source
+- [x] Fetch and display daily menus
+- [x] Add meal selection and interactive terminal navigation
+- [x] Display available nutritional information
+- [x] Implement food search and error handling
 
 ### Future Updates — Schedule Quadrant
 
-- [ ] Support additional dining courts
+- [x] Support additional dining courts
 - [ ] Compare nutritional values between food items
 - [ ] Calculate total nutrition for selected meals
 - [ ] Save favorite foods
