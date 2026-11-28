@@ -17,7 +17,6 @@ echo "5. Hillenbrand"
 
 read -p "Choose a dining court: " choice
 
-# Set the dining court based on user input
 case $choice in
     1) court="Earhart" ;;
     2) court="Ford" ;;
@@ -30,17 +29,9 @@ case $choice in
         ;;
 esac
 
-# Download the selected dining court's menu
-curl -fsSL "$url/locations/$court/$today" -o menu.json
-
-if [ $? -ne 0 ]; then
+# Download the menu
+if ! curl -fsSL "$url/locations/$court/$today" -o menu.json; then
     echo "Could not download the menu."
-    exit 1
-fi
-
-# Check menu data
-if ! jq -e '.Meals | type == "array"' menu.json > /dev/null 2>&1; then
-    echo "Menu data is unavailable."
     exit 1
 fi
 
@@ -53,10 +44,49 @@ read -p "Enter a meal name: " meal
 
 # Display food items
 echo ""
-echo "Food items at $court for $meal:"
+echo "Food items for $meal:"
 
 jq -r --arg meal "$meal" '
     .Meals[] |
     select(.Name == $meal) |
     .Stations[].Items[].Name
 ' menu.json
+
+# Ask the user to select a food item
+echo ""
+read -p "Enter a food name: " food
+
+# Find the ID of the selected food
+id=$(jq -r --arg meal "$meal" --arg food "$food" '
+    .Meals[] |
+    select(.Name == $meal) |
+    .Stations[].Items[] |
+    select(.Name == $food) |
+    .ID
+' menu.json | head -n 1)
+
+if [ -z "$id" ]; then
+    echo "Food item not found."
+    exit 1
+fi
+
+# Download nutritional information
+if ! curl -fsSL "$url/items/$id" -o nutrition.json; then
+    echo "Could not retrieve nutritional information."
+    exit 1
+fi
+
+# Display nutritional information
+echo ""
+echo "===== Nutrition Facts ====="
+echo "Food: $food"
+
+if jq -e '.Nutrition | type == "array" and length > 0' nutrition.json > /dev/null 2>&1; then
+    jq -r '.Nutrition[] |
+        "\(.Name): \(.LabelValue // .Value // "Unavailable")"
+    ' nutrition.json
+else
+    echo "Nutritional information is unavailable."
+fi
+
+echo "==========================="
