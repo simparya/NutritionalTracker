@@ -42,7 +42,7 @@ The application will use `curl` to request menu information and `jq` to extract 
 
 ## Usage
 
-Run `bash boilernutrition.sh`, select a meal, choose or search for a food item, and read its available nutritional information in the terminal. Actual commands and example output will be added after implementation and testing.
+Run `bash menu.sh`, select a meal, choose or search for a food item, and read its available nutritional information in the terminal. Actual commands and example output will be added after implementation and testing.
 
 ## Roadmap
 
