@@ -132,6 +132,8 @@ The script creates or overwrites `menu.json`, `results.json`, and `nutrition.jso
 - [ ] Save favorite foods
 - [ ] Export nutrition data to CSV
 
+##Demo
+https://youtu.be/wvWQVmZk6F4
 ## Author
 
 CS193 final project — [GitHub profile](https://github.com/simparya)
